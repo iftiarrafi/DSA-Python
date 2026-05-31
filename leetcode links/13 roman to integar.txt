@@ -1,0 +1,65 @@
+question : https://leetcode.com/problems/roman-to-integer/
+
+/********/
+optimal my solution
+
+
+class Solution:
+    def romanToInt(self, s: str) -> int:
+        values = {"I": 1, "V": 5, "X":10, "L": 50, "C": 100, "D": 500, "M": 1000 }
+
+        res = 0
+
+        for i in range (len(s)) :
+            if i + 1 < len(s) and values[s[i]] < values[s[i+1]] :
+                res -= values[s[i]]
+            else :
+                res += values[s[i]]
+
+        return res
+/********/
+
+/********/
+also my solution (raw , ac)
+class Solution:
+    def romanToInt(self, s: str) -> int:
+        res = 0
+        n = len(s)
+
+        sett = {('I' , 1) ,('V' , 5) ,('X' , 10) ,('L' , 50) ,('C' , 100) ,('D' , 500) ,('M' , 1000)  }
+        
+        a = 0
+        b = 1
+        while b <= n :
+            x,y = 0 , 0
+            for item in sett:
+                if item[0] == s[a]:
+                    x = item[1]
+            
+            for item in sett:
+                if b > n - 1 :
+                    y = 0
+                elif item[0] == s[b]:
+                    y = item[1]
+            
+            
+
+            if x == y :
+                res += (x + y)
+                a += 2
+                b += 2
+            elif y < x :
+                res += int(x)
+                a += 1
+                b += 1
+            else :
+                res += (y-x)
+                a += 2
+                b += 2
+            
+
+
+        return res
+
+
+/********/
